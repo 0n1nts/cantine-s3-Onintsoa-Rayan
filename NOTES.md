@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur (champ « nombre », champ « date ») s’exécutent chez l’utilisateur, qui peut les contourner : il peut modifier le HTML dans les outils du navigateur, désactiver JavaScript ou envoyer la requête directement avec curl. Le serveur ne doit donc jamais faire confiance à ce qu’il reçoit, sinon n’importe qui pourrait enregistrer « abc » couverts ou un menu inexistant. De plus, le navigateur ne connaît pas nos règles (menu présent dans la table, durée de 5 jours au plus), et sa façon d’accepter une date varie selon le navigateur. Les contrôles du navigateur servent au confort de l’utilisateur, pas à la sécurité des données.
+2. Elle est appliquée dans la requête SQL de Disponibilite::couvertsReserves() (dans src/Disponibilite.php), avec la condition statut = 'confirmee'. Seules les réservations confirmées sont additionnées. Si on l’oubliait, une réservation annulée continuerait à occuper des places : Mme Hanta verrait des jours « complets » alors qu’ils ne le sont plus, et elle refuserait des clients à tort. Le cas N1-22 le montre : 80 couverts confirmés le 10 mars, plus 40 demandés, font 120 et sont acceptés, parce que la réservation annulée de 50 couverts ne compte pas.
+3. Avec un ordre fixe (R1, puis R2, puis R3, puis R4), le site affiche toujours le même message pour une même saisie, et le premier refus s’affiche seul. Cet ordre sert aussi de protection : R3 compare des dates, ce qui n’a de sens que si R2 a déjà vérifié qu’elles sont valides. Exemple : un client demande du 2026-03-03 au 2026-03-02, avec la date du jour au 2026-03-02. La date de fin est avant le début (R2), et le début est seulement un jour après la date du jour (R3). Le site affiche R2, car R2 est contrôlée avant R3.
 
 ### Niveau 2
 
