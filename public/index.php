@@ -23,5 +23,43 @@ Flight::route('GET /', function () {
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+// T1 : réservation. Pour l'instant, aucun contrôle (R1 à R4 arrivent dans T2 et T3).
+Flight::route('POST /reserver', function () {
+    $pdo = Database::connexion();
+    $d = Flight::request()->data->getData();   // champs du formulaire
 
+    $client   = trim((string) ($d['client'] ?? ''));
+    $menu     = (string) ($d['menu'] ?? '');
+    $couverts = trim((string) ($d['couverts'] ?? ''));
+    $debut    = trim((string) ($d['date_debut'] ?? ''));
+    $fin      = trim((string) ($d['date_fin'] ?? ''));
+    $dateJour = trim((string) ($d['date_jour'] ?? ''));
+
+    $erreur = null;
+
+    if ($erreur === null) {
+        // Niveau 1 : montant = 0 pour l'instant (le prix arrive au niveau 2).
+        $stmt = $pdo->prepare(
+            "INSERT INTO reservations
+                (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+             VALUES (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :jour)"
+        );
+        $stmt->execute([
+            ':client' => $client, ':menu' => $menu, ':couverts' => (int) $couverts,
+            ':debut' => $debut, ':fin' => $fin, ':jour' => $dateJour,
+        ]);
+        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée pour ' . $client . '.';
+    } else {
+        $message = $erreur;
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $erreur === null ? 'succes' : 'erreur',
+        'saisie' => $erreur === null ? [] : $d,   // on remet les valeurs tapées en cas d'erreur
+        'dateJour' => $dateJour,
+    ]);
+});
 Flight::start();

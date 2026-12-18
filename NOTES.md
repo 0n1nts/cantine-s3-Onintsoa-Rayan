@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |RABEARIVELOARISOA Ryan Onintsoa | ETU004850 |0n1nts |
+| Étudiant B |ANDRIANJAFY Tiavina Rayan Josefa | ETU005020 |TiavinaRayan |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/0n1nts/cantine-s3-Onintsoa-Rayan.git
 
 ---
 
