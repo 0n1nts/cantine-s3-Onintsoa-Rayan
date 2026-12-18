@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Validation;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -42,6 +43,8 @@ Flight::route('POST /reserver', function () {
         $erreur = 'R2 : la date du jour doit être une date AAAA-MM-JJ valide.';
     }
     $erreur ??= Validation::verifierDates($debut, $fin);
+    $erreur ??= Validation::verifierDelai($dateJour, $debut);
+    $erreur ??= Disponibilite::verifier($pdo, $debut, $fin, (int) $couverts);
 
     if ($erreur === null) {
         // Niveau 1 : montant = 0 pour l'instant (le prix arrive au niveau 2).

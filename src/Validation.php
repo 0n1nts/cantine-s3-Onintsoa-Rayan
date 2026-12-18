@@ -17,6 +17,7 @@ final class Validation
     public const COUVERTS_MAX_PAR_RESERVATION = 50;
     public const NOM_MAX = 40;
     public const DUREE_MAX_JOURS = 5;
+    public const DELAI_MIN_JOURS = 2;
 
     /**
      * R1 : nom de 1 à 40 caractères (après trim), couverts entier de 1 à 50,
@@ -65,6 +66,17 @@ final class Validation
 
         if (self::nombreJours($debut, $fin) > self::DUREE_MAX_JOURS) {
             return 'R2 : une réservation dure au plus ' . self::DUREE_MAX_JOURS . ' jours.';
+        }
+
+        return null;
+    }
+    
+    // R3 : premier jour tombe au moins 2 jours après la date du jour (date venant du formulaire)
+    public static function verifierDelai(string $dateJour, string $debut): ?string
+    {
+        if (self::ecartJours($dateJour, $debut) < self::DELAI_MIN_JOURS) {
+            return 'R3 : la réservation doit commencer au moins ' . self::DELAI_MIN_JOURS
+                . ' jours après la date du jour.';
         }
 
         return null;
