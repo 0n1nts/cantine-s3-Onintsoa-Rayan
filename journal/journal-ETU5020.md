@@ -14,9 +14,9 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18| R3| | | |
-| 2026-12-18| R4 | | | |
-| | | | | |
+| 2026-12-18 14h40|  T1 | 2e616d7 | Page d'accueil affichée avec 10 réservations visibles| J'ai vérifié si ma page est la même que celle de A|
+| 2026-12-18 15h42 | T3 : délai R3 et disponibilité R4 | b0a537a | essais deN1-15 à 24 | Tout marche|  
+| 2026-12-18 15h59 | T1 et T2 | | test de N1-01 à 14 | Misy tsy mandeha le izy ato amnah |
 
 ## Difficultés rencontrées
 
