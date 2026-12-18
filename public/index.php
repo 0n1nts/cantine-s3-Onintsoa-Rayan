@@ -7,7 +7,12 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Validation;
 use App\Disponibilite;
+<<<<<<< HEAD
 use App\Annulation;
+=======
+use App\Tarif;
+
+>>>>>>> 696a91f2d014019c22665f280b4ae76e80aa1ddf
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -48,17 +53,23 @@ Flight::route('POST /reserver', function () {
     $erreur ??= Disponibilite::verifier($pdo, $debut, $fin, (int) $couverts);
 
     if ($erreur === null) {
-        // Niveau 1 : montant = 0 pour l'instant (le prix arrive au niveau 2).
+        // T5 : montant calculé avec R5, R6, R7 (voir src/Tarif.php).
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $menu]);
+        $prix = (int) $stmt->fetchColumn();
+        $montant = Tarif::calculer($prix, (int) $couverts, $dateJour, $debut, $fin);
+
         $stmt = $pdo->prepare(
             "INSERT INTO reservations
                 (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :jour)"
+             VALUES (:client, :menu, :couverts, :debut, :fin, :montant, 'confirmee', :jour)"
         );
         $stmt->execute([
             ':client' => $client, ':menu' => $menu, ':couverts' => (int) $couverts,
-            ':debut' => $debut, ':fin' => $fin, ':jour' => $dateJour,
+            ':debut' => $debut, ':fin' => $fin, ':montant' => $montant, ':jour' => $dateJour,
         ]);
-        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée pour ' . $client . '.';
+        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée pour ' . $client
+            . '. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.';
     } else {
         $message = $erreur;
     }
