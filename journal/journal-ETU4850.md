@@ -17,6 +17,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 14h40|  T1 | 2e616d7 | Page d'accueil affichée avec 10 réservations visibles|Rien a signaler car tout fonctionne|
 | 2026-12-18 15h42 | T3 : délai R3 et disponibilité R4 | b0a537a | essais deN1-15 à 24 |Rien a signaler car tout fonctionne|  
 | 2026-12-18 15h59 | T1 et T2 |2e616d7 et a0cc3ad| test de N1-01 à 14 |Tout fonctionne |
+| 2026-12-18 16h48 | T4 |55c03d2 | N1-01 à N1-14| Rien a signaler |
 
 ## Difficultés rencontrées
 
