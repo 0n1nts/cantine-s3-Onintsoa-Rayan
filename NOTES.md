@@ -80,7 +80,33 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+## Nos décisions
+
+**Où se trouve chaque règle**
+- La route `POST /reserver` est dans `public/index.php` (T1, étudiant A). Elle lit les champs du formulaire, appelle les contrôles, puis enregistre ou affiche l'erreur.
+- R1 (nom, couverts, menu) et R2 (dates, durée) sont dans `src/Validation.php` (T2, étudiant A).
+- R3 (délai de 2 jours) est aussi dans `src/Validation.php`, et R4 (120 couverts par jour) est dans `src/Disponibilite.php` (T3, étudiant B).
+- Un fichier par tâche, pour limiter les conflits Git.
+
+**Ordre des contrôles**
+Les règles sont appelées dans l'ordre R1, R2, R3, R4 avec l'opérateur `??=`, qui n'exécute un contrôle que si aucune erreur n'a été trouvée avant. Ainsi, le premier refus s'affiche seul, et R3 compare des dates qui ont déjà été validées par R2.
+
+**Choix techniques**
+- Les couverts sont vérifiés avec l'expression `^[0-9]+$` avant d'être convertis en nombre : cela refuse « abc », « 12,5 » et les valeurs négatives.
+- Les dates sont contrôlées avec `DateTime::createFromFormat`, puis reformatées et comparées au texte saisi, pour refuser les dates qui n'existent pas, comme le 2026-02-30.
+- R4 parcourt chaque jour de la période et calcule les couverts déjà réservés avec une requête `SUM`. Seules les réservations `confirmee` sont comptées, donc les annulées libèrent leurs places.
+- Toutes les requêtes SQL utilisent `prepare` et `execute` : aucune variable n'est collée dans le texte SQL.
+- La date du jour vient du champ du formulaire : le code ne lit jamais l'horloge du serveur.
+- Un refus n'enregistre rien. L'enregistrement se fait avec `montant = 0` et `statut = 'confirmee'` (le prix arrive au niveau 2).
+
+**Un cas que l'énoncé ne précise pas**
+Si la date du jour saisie n'est pas une vraie date, on affiche un refus « R2 » avec un message dédié. Nous avons choisi R2 car c'est une règle sur les dates.
+
+**Organisation du binôme**
+A nanao T1 sy T2, B nanao T3. Chacun a testé le code de l'autre pour T4 (A a testé N1-15 à N1-24, B a testé N1-01 à N1-14), puis nous avons relu le code ensemble.
+
+**Difficultés**
+(Une ou deux phrases sur un vrai problème rencontré et comment vous l'avez résolu : par exemple le `git pull` qui ne récupérait pas le code de A, ou la place des lignes R3 et R4 dans la route.)
 
 ---
 
