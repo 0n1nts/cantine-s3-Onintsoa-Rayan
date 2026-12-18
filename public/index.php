@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -35,7 +36,12 @@ Flight::route('POST /reserver', function () {
     $fin      = trim((string) ($d['date_fin'] ?? ''));
     $dateJour = trim((string) ($d['date_jour'] ?? ''));
 
-    $erreur = null;
+        // Le premier refus s'affiche seul, dans l'ordre R1, R2, (R3, R4 : tâche T3 de B).
+    $erreur = Validation::verifierSaisies($pdo, $client, $menu, $couverts);
+    if ($erreur === null && !Validation::dateValide($dateJour)) {
+        $erreur = 'R2 : la date du jour doit être une date AAAA-MM-JJ valide.';
+    }
+    $erreur ??= Validation::verifierDates($debut, $fin);
 
     if ($erreur === null) {
         // Niveau 1 : montant = 0 pour l'instant (le prix arrive au niveau 2).
